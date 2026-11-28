@@ -1,0 +1,60 @@
+# 公开仓专用 .gitignore
+# 私有开发仓的 .gitignore 里 `data/` 会忽略数据 JSON，公开仓不能照搬。
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.so
+.venv/
+venv/
+env/
+pycache/
+
+# 本地配置 / 密钥（公开仓只放 .env.example / config.yaml.example）
+.env
+config.yaml
+config.yml
+.secrets
+
+# SQLite / 存档 / 用户数据
+*.db
+*.db-*
+game.db
+saves/
+sessions/
+data/saves/
+
+# 日志 / 临时文件
+*.log
+logs/
+tmp/
+temp/
+uploads/
+downloads/
+
+# IDE / 系统
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+frontend/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# 打包产物
+*.tar.gz
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+.pytest_cache/

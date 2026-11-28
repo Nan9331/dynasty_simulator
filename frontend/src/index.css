@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0f0f17;
+  --bg-secondary: #1a1a2e;
+  --bg-panel: #16213e;
+  --bg-card: #1c2541;
+  --text-primary: #e8e0d0;
+  --text-secondary: #a09882;
+  --text-muted: #6b6355;
+  --accent-gold: #d99b1f;
+  --accent-red: #d63328;
+  --accent-green: #4a9e6e;
+  --accent-blue: #3a7bd5;
+  --border-subtle: #2a2a3e;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Noto Sans SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* 打字机效果 */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.typing-cursor::after {
+  content: '▎';
+  animation: blink 1s infinite;
+  color: var(--accent-gold);
+}
+
+/* 面板入场动画 */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.panel-enter { animation: fadeSlideIn 0.3s ease-out; }
+
+/* 属性条 */
+.stat-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #1a1a2e;
+  overflow: hidden;
+}
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease-out;
+}
+
+/* 选项卡片 hover */
+.option-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.option-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(217, 155, 31, 0.15);
+}
+.option-card.selected {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 1px var(--accent-gold);
+}
+
+/* 加载波纹 */
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.loading-ripple {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  animation: ripple 1.2s infinite ease-out;
+}
+
+/* R12: 伪打字机 — 叙事段落逐段淡入 */
+@keyframes staggerFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stagger-reveal > * {
+  opacity: 0;
+  animation: staggerFadeIn 0.35s ease-out forwards;
+}
+.stagger-reveal > *:nth-child(1) { animation-delay: 0s; }
+.stagger-reveal > *:nth-child(2) { animation-delay: 0.12s; }
+.stagger-reveal > *:nth-child(3) { animation-delay: 0.24s; }
+.stagger-reveal > *:nth-child(4) { animation-delay: 0.36s; }
+.stagger-reveal > *:nth-child(5) { animation-delay: 0.48s; }
+.stagger-reveal > *:nth-child(6) { animation-delay: 0.6s; }
+.stagger-reveal > *:nth-child(7) { animation-delay: 0.72s; }
+.stagger-reveal > *:nth-child(8) { animation-delay: 0.84s; }
+.stagger-reveal > *:nth-child(9) { animation-delay: 0.96s; }
+.stagger-reveal > *:nth-child(10) { animation-delay: 1.08s; }
+.stagger-reveal > *:nth-child(n+11) { animation-delay: 1.2s; }

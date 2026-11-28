@@ -1,0 +1,45 @@
+{
+  "_comment": "婚姻经济系统配置 v1.0",
+
+  "wedding_base_cost": {
+    "1": 15,  "2": 25,  "3": 45,
+    "4": 35,  "5": 60,  "6": 100
+  },
+
+  "tier_multiplier": {
+    "简办": 0.4,  "正常": 1.0,  "隆重": 2.0
+  },
+
+  "tier_effects": {
+    "简办": { "affection_delta": -5, "reputation_delta": -2 },
+    "正常": { "affection_delta":  2, "reputation_delta":  0 },
+    "隆重": { "affection_delta":  8, "reputation_delta":  3 }
+  },
+
+  "rank_multiplier": {
+    "正夫": 1.0,  "平夫": 0.5,  "侧夫": 0.5,
+    "庶夫": 0.25, "侍夫": 0.25,
+    "贵侍": 0.1,  "良侍": 0.1,  "奉侍": 0.1,
+    "偏房": 0.1,  "陪房": 0.1,  "通房": 0.1,
+    "外室": 0.05
+  },
+
+  "remarriage_multiplier": 0.7,
+
+  "tier_auto_thresholds": {
+    "force_simple_below": 1.5,
+    "suggest_grand_above": 5.0
+  },
+
+  "tier_keywords": {
+    "简办": ["简办", "从简", "薄酒", "朴素"],
+    "正常": ["正常", "普通", "按礼制", "适中", "正常举办", "不必铺张", "不用铺张"],
+    "隆重": ["隆重", "大办", "风光", "排场"]
+  },
+
+  "bride_price_estimate": {
+    "_comment": "候选人无聘礼数据时按出身推算",
+    "1": 5,  "2": 10, "3": 20,
+    "4": 15, "5": 30, "6": 50
+  }
+}

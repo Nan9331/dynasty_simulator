@@ -1,0 +1,12 @@
+node_modules
+frontend/node_modules
+frontend/dist
+.git
+.env
+*.db
+saves/*
+sessions/*
+data/
+__pycache__
+*.pyc
+.DS_Store

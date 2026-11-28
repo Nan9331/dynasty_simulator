@@ -1,0 +1,57 @@
+# ═══════════════════════════════════════
+# 架空古代家族模拟器 — Docker Compose 部署
+# ═══════════════════════════════════════
+#
+# 用法：
+#   1. 复制 .env.example 为 .env 并填写配置
+#   2. docker compose up -d
+#   3. 访问 http://服务器IP:${PORT:-8000}
+#
+# 更新：
+#   docker compose up -d --build
+#
+
+services:
+  # ── nginx reverse proxy ─────────────────────────────────
+  nginx:
+    image: docker.m.daocloud.io/library/nginx:1-alpine
+    container_name: dynasty-nginx
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      dynasty-sim:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+          cpus: "0.5"
+
+  # ── application server ──────────────────────────────────
+  dynasty-sim:
+    build: .
+    container_name: dynasty-sim
+    restart: unless-stopped
+    # Port NOT exposed to host — only accessible via nginx
+    expose:
+      - "8000"
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./data:/app/data
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+          cpus: "2"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

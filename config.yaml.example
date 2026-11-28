@@ -1,0 +1,56 @@
+# 架空古代家族模拟器 — 配置示例
+#
+# 用法：
+#   cp config.yaml.example config.yaml
+#   cp .env.example .env   # 在这里填 API Key
+
+api:
+  # API 提供商：deepseek / fireworks
+  # 也可用环境变量 API_PROVIDER 覆盖（优先级更高）
+  provider: "deepseek"
+
+  deepseek:
+    base_url: "https://api.deepseek.com"
+    model_chat: "deepseek-v4-flash"
+    model_reasoner: "deepseek-v4-flash"
+
+  fireworks:
+    base_url: "https://api.fireworks.ai/inference/v1"
+    model_chat: "accounts/fireworks/models/deepseek-v4p1-flash-1017"
+    model_reasoner: ""  # 留空则回退到 model_chat
+
+  # 生成参数
+  narrative_temperature: 0.85
+  narrative_max_tokens: 12288
+  npc_temperature: 0.9
+  npc_max_tokens: 4096
+  frequency_penalty: 0.0
+
+  # 应用层内容重试
+  max_retries: 3
+  retry_delay_seconds: 2
+
+game:
+  db_path: "game.db"
+  saves_dir: "saves"
+  months_per_turn: 3
+  max_npcs_per_turn: 3
+  max_relevant_events: 8
+  max_recent_turns_in_context: 3
+
+display:
+  panel_width: 80
+  show_api_cost: true
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  web_data_dir: "data"
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://localhost:3000"
+    - "http://127.0.0.1:5173"
+    - "http://127.0.0.1:3000"
+  session_timeout_minutes: 120
+  max_sessions: 10
